@@ -1,0 +1,52 @@
+[
+  {
+    "cve_id": "CVE-2024-31892",
+    "product": "SentinelCam-ESP32",
+    "vendor": "Espressif / Matrix Hardware",
+    "affected_lt": "1.2.0",
+    "fixed_version": "1.2.0",
+    "severity": "Critical",
+    "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+    "description": "Firmware builds prior to 1.2.0 expose an unauthenticated HTTP control endpoint and outdated LwIP stack susceptible to remote command spoofing on the local Wi-Fi segment.",
+    "dedup_group": "esp32-fw-stack",
+    "recommended_action": "update_fw",
+    "recommended_value": "1.2.0"
+  },
+  {
+    "cve_id": "CVE-2024-27411",
+    "product": "SentinelCam-ESP32",
+    "vendor": "Espressif / Matrix Hardware",
+    "config_flag": "default_login",
+    "severity": "High",
+    "title": "Factory Default Administrative Credentials Active",
+    "description": "Device retains factory default credentials (admin:admin) on the local management interface, allowing any host on the Wi-Fi hotspot to alter camera or sensor configuration.",
+    "dedup_group": "default-auth-config",
+    "recommended_action": "disable_default_login",
+    "recommended_value": "true"
+  },
+  {
+    "cve_id": "CVE-2024-19844",
+    "product": "EnvHub-ESP8266",
+    "vendor": "Espressif Systems",
+    "affected_lt": "2.4.1",
+    "fixed_version": "2.4.1",
+    "severity": "Medium",
+    "title": "Unencrypted MQTT Telemetry Session on Outdated Sensor Hub Firmware",
+    "description": "EnvHub firmware below 2.4.1 transmits MQTT control tokens without TLS transport encryption and lacks replay nonce validation.",
+    "dedup_group": "envhub-fw-tls",
+    "recommended_action": "update_fw",
+    "recommended_value": "2.4.1"
+  },
+  {
+    "cve_id": "CVE-2023-48215",
+    "product": "EnvHub-ESP8266",
+    "vendor": "Espressif Systems",
+    "config_flag": "mqtt_cleartext",
+    "severity": "Low",
+    "title": "MQTT Broker Transport Encryption Disabled",
+    "description": "Telemetry and control frames are published over cleartext TCP port 1883 instead of TLS-protected MQTT.",
+    "dedup_group": "envhub-fw-tls",
+    "recommended_action": "enable_tls",
+    "recommended_value": "true"
+  }
+]

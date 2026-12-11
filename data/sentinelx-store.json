@@ -1,0 +1,806 @@
+{
+  "configured_subnet": "192.168.43.0/24",
+  "devices": {
+    "cam1": {
+      "id": "cam1",
+      "name": "SentinelCam ESP32-S3",
+      "ip": "192.168.43.104",
+      "mac": "24:6F:28:A1:4C:90",
+      "vendor": "Espressif / Matrix Hardware",
+      "type": "IP Camera & Sensor Node",
+      "firmware": "1.2.0",
+      "confidence": 96,
+      "first_seen": "2026-12-11T17:25:45.124Z",
+      "last_seen": "2026-12-11T18:41:34.143Z",
+      "http_banner": "Server: SentinelCam-ESP32/1.2.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)",
+      "open_ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "banner": "Server: SentinelCam-ESP32/1.2.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)"
+        },
+        {
+          "port": 1883,
+          "protocol": "tcp",
+          "service": "mqtt",
+          "banner": "MQTT 3.1.1 Telemetry Client"
+        }
+      ],
+      "latest_score": 100,
+      "latest_severity": "Minimal",
+      "latest_coverage": 100,
+      "unknown_checks": [],
+      "confirmed_count": 0,
+      "observation_count": 0,
+      "telemetry": {
+        "device_id": "cam1",
+        "fw": "1.2.0",
+        "temp": 31.5,
+        "humidity": 48,
+        "uptime_sec": 3034,
+        "default_login": false,
+        "telnet_open": false,
+        "mqtt_tls": false,
+        "last_telemetry_at": "2026-12-11T18:41:34.144Z"
+      },
+      "is_demo_board": true
+    },
+    "env-hub2": {
+      "id": "env-hub2",
+      "name": "EnvHub Telemetry Node",
+      "ip": "192.168.43.112",
+      "mac": "A4:CF:12:7B:09:E2",
+      "vendor": "Espressif Systems",
+      "type": "Environmental Sensor Hub",
+      "firmware": "2.1.0",
+      "confidence": 96,
+      "first_seen": "2026-12-11T17:25:45.131Z",
+      "last_seen": "2026-12-11T17:25:45.131Z",
+      "http_banner": "Server: EnvHub-ESP8266/2.1.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)",
+      "open_ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "banner": "Server: EnvHub-ESP8266/2.1.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)"
+        },
+        {
+          "port": 1883,
+          "protocol": "tcp",
+          "service": "mqtt",
+          "banner": "MQTT 3.1.1 Cleartext Broker Link"
+        }
+      ],
+      "latest_score": 90,
+      "latest_severity": "Medium",
+      "latest_coverage": 100,
+      "unknown_checks": [],
+      "confirmed_count": 2,
+      "observation_count": 0,
+      "telemetry": {
+        "device_id": "env-hub2",
+        "fw": "2.1.0",
+        "temp": 24.6,
+        "humidity": 54,
+        "uptime_sec": 11100,
+        "default_login": false,
+        "telnet_open": false,
+        "mqtt_tls": false,
+        "last_telemetry_at": "2026-12-11T17:25:45.131Z"
+      },
+      "is_demo_board": false
+    },
+    "plug-03": {
+      "id": "plug-03",
+      "name": "Smart Outlet (Unidentified)",
+      "ip": "192.168.43.128",
+      "mac": "68:C6:3A:44:91:0F",
+      "vendor": "Generic OEM",
+      "type": "Unknown IoT Device",
+      "firmware": null,
+      "confidence": 18,
+      "first_seen": "2026-12-11T17:25:45.135Z",
+      "last_seen": "2026-12-11T17:25:45.135Z",
+      "http_banner": "Server: httpd (banner suppressed)",
+      "open_ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "service": "http",
+          "banner": "Server: httpd (banner suppressed)"
+        },
+        {
+          "port": 6668,
+          "protocol": "tcp",
+          "service": "unknown",
+          "banner": "Binary proprietary protocol (no banner)"
+        }
+      ],
+      "latest_score": 98,
+      "latest_severity": "Low",
+      "latest_coverage": 33,
+      "unknown_checks": [
+        "Firmware version banner unavailable — CVE version check skipped",
+        "MQTT telemetry & configuration interface not detected",
+        "Hardware model fingerprint unresolved — default credential check inconclusive"
+      ],
+      "confirmed_count": 0,
+      "observation_count": 1,
+      "is_demo_board": false
+    }
+  },
+  "scans": [
+    {
+      "id": "scan-cam1-1797009945125-893",
+      "device_id": "cam1",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T17:25:45.124Z",
+      "score": 48,
+      "severity": "Critical",
+      "confidence": 96,
+      "coverage": 100,
+      "unknown_checks": [],
+      "status": "completed",
+      "trigger_note": "ARP + Nmap discovery scan on 192.168.43.0/24",
+      "firmware_snapshot": "1.0.2",
+      "contributions": [
+        {
+          "finding_id": "f-scan-cam1-1797009945125-893-CVE-2024-31892",
+          "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+          "severity": "Critical",
+          "kind": "confirmed",
+          "weight": 30,
+          "risk_factor": 1,
+          "deducted": 30,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797009945125-893-CVE-2024-27411",
+          "title": "Factory Default Administrative Credentials Active",
+          "severity": "High",
+          "kind": "confirmed",
+          "weight": 20,
+          "risk_factor": 1,
+          "deducted": 20,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797009945125-893-obs-telnet",
+          "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+          "severity": "Low",
+          "kind": "observation",
+          "weight": 5,
+          "risk_factor": 0.35,
+          "deducted": 1.8,
+          "dedup_skipped": false
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 2,
+        "observations_open": 1,
+        "resolved": 0
+      }
+    },
+    {
+      "id": "scan-env-hub2-1797009945131-356",
+      "device_id": "env-hub2",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T17:25:45.131Z",
+      "score": 90,
+      "severity": "Medium",
+      "confidence": 96,
+      "coverage": 100,
+      "unknown_checks": [],
+      "status": "completed",
+      "trigger_note": "ARP + Nmap discovery scan on 192.168.43.0/24",
+      "firmware_snapshot": "2.1.0",
+      "contributions": [
+        {
+          "finding_id": "f-scan-env-hub2-1797009945131-356-CVE-2024-19844",
+          "title": "Unencrypted MQTT Telemetry Session on Outdated Sensor Hub Firmware",
+          "severity": "Medium",
+          "kind": "confirmed",
+          "weight": 10,
+          "risk_factor": 1,
+          "deducted": 10,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-env-hub2-1797009945131-356-CVE-2023-48215",
+          "title": "MQTT Broker Transport Encryption Disabled",
+          "severity": "Low",
+          "kind": "confirmed",
+          "weight": 5,
+          "risk_factor": 1,
+          "deducted": 0,
+          "dedup_skipped": true
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 2,
+        "observations_open": 0,
+        "resolved": 0
+      }
+    },
+    {
+      "id": "scan-plug-03-1797009945135-71",
+      "device_id": "plug-03",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T17:25:45.135Z",
+      "score": 98,
+      "severity": "Low",
+      "confidence": 18,
+      "coverage": 33,
+      "unknown_checks": [
+        "Firmware version banner unavailable — CVE version check skipped",
+        "MQTT telemetry & configuration interface not detected",
+        "Hardware model fingerprint unresolved — default credential check inconclusive"
+      ],
+      "status": "completed",
+      "trigger_note": "ARP + Nmap discovery scan on 192.168.43.0/24",
+      "firmware_snapshot": null,
+      "contributions": [
+        {
+          "finding_id": "f-scan-plug-03-1797009945135-71-obs-banner",
+          "title": "Suppressed Firmware Banner & Proprietary Port (TCP/6668)",
+          "severity": "Low",
+          "kind": "observation",
+          "weight": 5,
+          "risk_factor": 0.35,
+          "deducted": 1.8,
+          "dedup_skipped": false
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 0,
+        "observations_open": 1,
+        "resolved": 0
+      }
+    },
+    {
+      "id": "scan-cam1-1797014187900-359",
+      "device_id": "cam1",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T18:36:27.900Z",
+      "score": 78,
+      "severity": "High",
+      "confidence": 96,
+      "coverage": 100,
+      "unknown_checks": [],
+      "status": "verification_rescan",
+      "trigger_note": "Automatic verification re-scan after approved \"update_fw=1.2.0\"",
+      "firmware_snapshot": "1.2.0",
+      "contributions": [
+        {
+          "finding_id": "f-scan-cam1-1797014187900-359-CVE-2024-27411",
+          "title": "Factory Default Administrative Credentials Active",
+          "severity": "High",
+          "kind": "confirmed",
+          "weight": 20,
+          "risk_factor": 1,
+          "deducted": 20,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014187900-359-obs-telnet",
+          "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+          "severity": "Low",
+          "kind": "observation",
+          "weight": 5,
+          "risk_factor": 0.35,
+          "deducted": 1.8,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014187900-359-CVE-2024-31892",
+          "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+          "severity": "Critical",
+          "kind": "confirmed",
+          "weight": 30,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 1,
+        "observations_open": 1,
+        "resolved": 1
+      }
+    },
+    {
+      "id": "scan-cam1-1797014303004-369",
+      "device_id": "cam1",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T18:38:23.004Z",
+      "score": 98,
+      "severity": "Low",
+      "confidence": 96,
+      "coverage": 100,
+      "unknown_checks": [],
+      "status": "verification_rescan",
+      "trigger_note": "Automatic verification re-scan after approved \"disable_default_login=true\"",
+      "firmware_snapshot": "1.2.0",
+      "contributions": [
+        {
+          "finding_id": "f-scan-cam1-1797014303004-369-obs-telnet",
+          "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+          "severity": "Low",
+          "kind": "observation",
+          "weight": 5,
+          "risk_factor": 0.35,
+          "deducted": 1.8,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014303004-369-CVE-2024-31892",
+          "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+          "severity": "Critical",
+          "kind": "confirmed",
+          "weight": 30,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014303004-369-CVE-2024-27411",
+          "title": "Factory Default Administrative Credentials Active",
+          "severity": "High",
+          "kind": "confirmed",
+          "weight": 20,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 0,
+        "observations_open": 1,
+        "resolved": 2
+      }
+    },
+    {
+      "id": "scan-cam1-1797014494143-24",
+      "device_id": "cam1",
+      "subnet": "192.168.43.0/24",
+      "timestamp": "2026-12-11T18:41:34.143Z",
+      "score": 100,
+      "severity": "Minimal",
+      "confidence": 96,
+      "coverage": 100,
+      "unknown_checks": [],
+      "status": "verification_rescan",
+      "trigger_note": "Automatic verification re-scan after approved \"close_port=23\"",
+      "firmware_snapshot": "1.2.0",
+      "contributions": [
+        {
+          "finding_id": "f-scan-cam1-1797014494143-24-CVE-2024-31892",
+          "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+          "severity": "Critical",
+          "kind": "confirmed",
+          "weight": 30,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014494143-24-CVE-2024-27411",
+          "title": "Factory Default Administrative Credentials Active",
+          "severity": "High",
+          "kind": "confirmed",
+          "weight": 20,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        },
+        {
+          "finding_id": "f-scan-cam1-1797014494143-24-obs-telnet",
+          "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+          "severity": "Low",
+          "kind": "observation",
+          "weight": 5,
+          "risk_factor": 0,
+          "deducted": 0,
+          "dedup_skipped": false
+        }
+      ],
+      "findings_summary": {
+        "confirmed_open": 0,
+        "observations_open": 0,
+        "resolved": 3
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-scan-cam1-1797009945125-893-CVE-2024-31892",
+      "scan_id": "scan-cam1-1797009945125-893",
+      "device_id": "cam1",
+      "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+      "severity": "Critical",
+      "evidence": "HTTP banner reported \"SentinelCam-ESP32/1.0.2\". Local CVE index marks versions < 1.2.0 vulnerable (CVE-2024-31892).",
+      "cve_id": "CVE-2024-31892",
+      "affected_range": "< 1.2.0",
+      "detected_value": "fw 1.0.2",
+      "kind": "confirmed",
+      "dedup_group": "esp32-fw-stack",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "update_fw",
+        "value": "1.2.0"
+      }
+    },
+    {
+      "id": "f-scan-cam1-1797009945125-893-CVE-2024-27411",
+      "scan_id": "scan-cam1-1797009945125-893",
+      "device_id": "cam1",
+      "title": "Factory Default Administrative Credentials Active",
+      "severity": "High",
+      "evidence": "HTTP management header and telemetry confirm \"default_login=true\" (factory admin:admin credentials active).",
+      "cve_id": "CVE-2024-27411",
+      "affected_range": "default_login == true",
+      "detected_value": "default_login: enabled",
+      "kind": "confirmed",
+      "dedup_group": "default-auth-config",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "disable_default_login",
+        "value": "true"
+      }
+    },
+    {
+      "id": "f-scan-cam1-1797009945125-893-obs-telnet",
+      "scan_id": "scan-cam1-1797009945125-893",
+      "device_id": "cam1",
+      "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+      "severity": "Low",
+      "evidence": "Nmap service probe found TCP port 23 open (\"ESP32 Debug Console\"). Reported as an observation rather than a CVE.",
+      "cve_id": null,
+      "affected_range": null,
+      "detected_value": "TCP/23 open",
+      "kind": "observation",
+      "dedup_group": "obs-telnet-23",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "close_port",
+        "value": "23"
+      }
+    },
+    {
+      "id": "f-scan-env-hub2-1797009945131-356-CVE-2024-19844",
+      "scan_id": "scan-env-hub2-1797009945131-356",
+      "device_id": "env-hub2",
+      "title": "Unencrypted MQTT Telemetry Session on Outdated Sensor Hub Firmware",
+      "severity": "Medium",
+      "evidence": "HTTP banner reported \"EnvHub-ESP8266/2.1.0\". Local CVE index marks versions < 2.4.1 vulnerable (CVE-2024-19844).",
+      "cve_id": "CVE-2024-19844",
+      "affected_range": "< 2.4.1",
+      "detected_value": "fw 2.1.0",
+      "kind": "confirmed",
+      "dedup_group": "envhub-fw-tls",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "update_fw",
+        "value": "2.4.1"
+      }
+    },
+    {
+      "id": "f-scan-env-hub2-1797009945131-356-CVE-2023-48215",
+      "scan_id": "scan-env-hub2-1797009945131-356",
+      "device_id": "env-hub2",
+      "title": "MQTT Broker Transport Encryption Disabled",
+      "severity": "Low",
+      "evidence": "Port 1883 open with banner \"MQTT 3.1.1 Cleartext Broker Link\" (mqtt=cleartext). Related to EnvHub-ESP8266 firmware group.",
+      "cve_id": "CVE-2023-48215",
+      "affected_range": "mqtt_tls == false",
+      "detected_value": "TCP/1883 cleartext",
+      "kind": "confirmed",
+      "dedup_group": "envhub-fw-tls",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "enable_tls",
+        "value": "true"
+      }
+    },
+    {
+      "id": "f-scan-plug-03-1797009945135-71-obs-banner",
+      "scan_id": "scan-plug-03-1797009945135-71",
+      "device_id": "plug-03",
+      "title": "Suppressed Firmware Banner & Proprietary Port (TCP/6668)",
+      "severity": "Low",
+      "evidence": "HTTP port 80 returned generic \"Server: httpd (banner suppressed)\" and TCP/6668 uses an unrecognized binary protocol. Unable to match against CVE ranges.",
+      "cve_id": null,
+      "affected_range": null,
+      "detected_value": "Firmware unknown",
+      "kind": "observation",
+      "dedup_group": "obs-unknown-fw",
+      "resolved": false
+    },
+    {
+      "id": "f-scan-cam1-1797014187900-359-CVE-2024-31892",
+      "scan_id": "scan-cam1-1797014187900-359",
+      "device_id": "cam1",
+      "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+      "severity": "Critical",
+      "evidence": "Verified patched: HTTP banner now reports \"SentinelCam-ESP32/1.2.0\", meeting fixed release >= 1.2.0.",
+      "cve_id": "CVE-2024-31892",
+      "affected_range": "< 1.2.0",
+      "detected_value": "fw 1.2.0",
+      "kind": "confirmed",
+      "dedup_group": "esp32-fw-stack",
+      "resolved": true
+    },
+    {
+      "id": "f-scan-cam1-1797014187900-359-CVE-2024-27411",
+      "scan_id": "scan-cam1-1797014187900-359",
+      "device_id": "cam1",
+      "title": "Factory Default Administrative Credentials Active",
+      "severity": "High",
+      "evidence": "HTTP management header and telemetry confirm \"default_login=true\" (factory admin:admin credentials active).",
+      "cve_id": "CVE-2024-27411",
+      "affected_range": "default_login == true",
+      "detected_value": "default_login: enabled",
+      "kind": "confirmed",
+      "dedup_group": "default-auth-config",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "disable_default_login",
+        "value": "true"
+      }
+    },
+    {
+      "id": "f-scan-cam1-1797014187900-359-obs-telnet",
+      "scan_id": "scan-cam1-1797014187900-359",
+      "device_id": "cam1",
+      "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+      "severity": "Low",
+      "evidence": "Nmap service probe found TCP port 23 open (\"ESP32 Debug Console\"). Reported as an observation rather than a CVE.",
+      "cve_id": null,
+      "affected_range": null,
+      "detected_value": "TCP/23 open",
+      "kind": "observation",
+      "dedup_group": "obs-telnet-23",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "close_port",
+        "value": "23"
+      }
+    },
+    {
+      "id": "f-scan-cam1-1797014303004-369-CVE-2024-31892",
+      "scan_id": "scan-cam1-1797014303004-369",
+      "device_id": "cam1",
+      "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+      "severity": "Critical",
+      "evidence": "Verified patched: HTTP banner now reports \"SentinelCam-ESP32/1.2.0\", meeting fixed release >= 1.2.0.",
+      "cve_id": "CVE-2024-31892",
+      "affected_range": "< 1.2.0",
+      "detected_value": "fw 1.2.0",
+      "kind": "confirmed",
+      "dedup_group": "esp32-fw-stack",
+      "resolved": true
+    },
+    {
+      "id": "f-scan-cam1-1797014303004-369-CVE-2024-27411",
+      "scan_id": "scan-cam1-1797014303004-369",
+      "device_id": "cam1",
+      "title": "Factory Default Administrative Credentials Active",
+      "severity": "High",
+      "evidence": "Verified remediated: HTTP banner reports \"auth=hardened\" and device state confirms default credentials are disabled.",
+      "cve_id": "CVE-2024-27411",
+      "affected_range": "default_login == true",
+      "detected_value": "default_login: disabled",
+      "kind": "confirmed",
+      "dedup_group": "default-auth-config",
+      "resolved": true
+    },
+    {
+      "id": "f-scan-cam1-1797014303004-369-obs-telnet",
+      "scan_id": "scan-cam1-1797014303004-369",
+      "device_id": "cam1",
+      "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+      "severity": "Low",
+      "evidence": "Nmap service probe found TCP port 23 open (\"ESP32 Debug Console\"). Reported as an observation rather than a CVE.",
+      "cve_id": null,
+      "affected_range": null,
+      "detected_value": "TCP/23 open",
+      "kind": "observation",
+      "dedup_group": "obs-telnet-23",
+      "resolved": false,
+      "remediation_hint": {
+        "action": "close_port",
+        "value": "23"
+      }
+    },
+    {
+      "id": "f-scan-cam1-1797014494143-24-CVE-2024-31892",
+      "scan_id": "scan-cam1-1797014494143-24",
+      "device_id": "cam1",
+      "title": "Outdated ESP32 HTTP Control Stack Allows Unauthenticated Firmware Access",
+      "severity": "Critical",
+      "evidence": "Verified patched: HTTP banner now reports \"SentinelCam-ESP32/1.2.0\", meeting fixed release >= 1.2.0.",
+      "cve_id": "CVE-2024-31892",
+      "affected_range": "< 1.2.0",
+      "detected_value": "fw 1.2.0",
+      "kind": "confirmed",
+      "dedup_group": "esp32-fw-stack",
+      "resolved": true
+    },
+    {
+      "id": "f-scan-cam1-1797014494143-24-CVE-2024-27411",
+      "scan_id": "scan-cam1-1797014494143-24",
+      "device_id": "cam1",
+      "title": "Factory Default Administrative Credentials Active",
+      "severity": "High",
+      "evidence": "Verified remediated: HTTP banner reports \"auth=hardened\" and device state confirms default credentials are disabled.",
+      "cve_id": "CVE-2024-27411",
+      "affected_range": "default_login == true",
+      "detected_value": "default_login: disabled",
+      "kind": "confirmed",
+      "dedup_group": "default-auth-config",
+      "resolved": true
+    },
+    {
+      "id": "f-scan-cam1-1797014494143-24-obs-telnet",
+      "scan_id": "scan-cam1-1797014494143-24",
+      "device_id": "cam1",
+      "title": "Unencrypted Telnet Debug Port Exposed (TCP/23)",
+      "severity": "Low",
+      "evidence": "Verified closed: TCP port 23 no longer responds to Nmap SYN probe.",
+      "cve_id": null,
+      "affected_range": null,
+      "detected_value": "TCP/23 closed",
+      "kind": "observation",
+      "dedup_group": "obs-telnet-23",
+      "resolved": true
+    }
+  ],
+  "mqtt_messages": [
+    {
+      "id": "mqtt-tel-1797014494144-cam1",
+      "timestamp": "2026-12-11T18:41:34.143Z",
+      "direction": "device_to_broker",
+      "topic": "sentinelx/cam1/telemetry",
+      "payload": {
+        "device_id": "cam1",
+        "fw": "1.2.0",
+        "temp": 31.5,
+        "default_login": false
+      }
+    },
+    {
+      "id": "mqtt-ack-1797014494309",
+      "timestamp": "2026-12-11T18:41:34.309Z",
+      "direction": "device_ack",
+      "topic": "sentinelx/cam1/state",
+      "payload": {
+        "device_id": "cam1",
+        "status": "applied",
+        "action": "close_port",
+        "value": "23",
+        "fw": "1.2.0",
+        "default_login": false,
+        "telnet_open": false,
+        "mqtt_tls": false,
+        "http_banner": "Server: SentinelCam-ESP32/1.2.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)",
+        "message": "Debug Telnet service on TCP port 23 stopped and closed."
+      }
+    },
+    {
+      "id": "mqtt-cmd-1797014494129",
+      "timestamp": "2026-12-11T18:41:34.129Z",
+      "direction": "controller_to_device",
+      "topic": "sentinelx/cam1/command",
+      "payload": {
+        "action": "close_port",
+        "value": "23"
+      }
+    },
+    {
+      "id": "mqtt-tel-1797014303004-cam1",
+      "timestamp": "2026-12-11T18:38:23.004Z",
+      "direction": "device_to_broker",
+      "topic": "sentinelx/cam1/telemetry",
+      "payload": {
+        "device_id": "cam1",
+        "fw": "1.2.0",
+        "temp": 31.1,
+        "default_login": false
+      }
+    },
+    {
+      "id": "mqtt-ack-1797014303175",
+      "timestamp": "2026-12-11T18:38:23.175Z",
+      "direction": "device_ack",
+      "topic": "sentinelx/cam1/state",
+      "payload": {
+        "device_id": "cam1",
+        "status": "applied",
+        "action": "disable_default_login",
+        "value": "true",
+        "fw": "1.2.0",
+        "default_login": false,
+        "telnet_open": true,
+        "mqtt_tls": false,
+        "http_banner": "Server: SentinelCam-ESP32/1.2.0 (lwIP/2.1.2; auth=hardened; mqtt=cleartext)",
+        "message": "Factory default admin credentials disabled on HTTP management stack."
+      }
+    },
+    {
+      "id": "mqtt-cmd-1797014302995",
+      "timestamp": "2026-12-11T18:38:22.995Z",
+      "direction": "controller_to_device",
+      "topic": "sentinelx/cam1/command",
+      "payload": {
+        "action": "disable_default_login",
+        "value": "true"
+      }
+    },
+    {
+      "id": "mqtt-tel-1797014187901-cam1",
+      "timestamp": "2026-12-11T18:36:27.900Z",
+      "direction": "device_to_broker",
+      "topic": "sentinelx/cam1/telemetry",
+      "payload": {
+        "device_id": "cam1",
+        "fw": "1.2.0",
+        "temp": 31.6,
+        "default_login": true
+      }
+    },
+    {
+      "id": "mqtt-ack-1797014188070",
+      "timestamp": "2026-12-11T18:36:28.070Z",
+      "direction": "device_ack",
+      "topic": "sentinelx/cam1/state",
+      "payload": {
+        "device_id": "cam1",
+        "status": "applied",
+        "action": "update_fw",
+        "value": "1.2.0",
+        "fw": "1.2.0",
+        "default_login": true,
+        "telnet_open": true,
+        "mqtt_tls": false,
+        "http_banner": "Server: SentinelCam-ESP32/1.2.0 (lwIP/2.1.2; auth=default; mqtt=cleartext)",
+        "message": "Firmware flashed to signed release 1.2.0 and HTTP banner updated."
+      }
+    },
+    {
+      "id": "mqtt-cmd-1797014187890",
+      "timestamp": "2026-12-11T18:36:27.890Z",
+      "direction": "controller_to_device",
+      "topic": "sentinelx/cam1/command",
+      "payload": {
+        "action": "update_fw",
+        "value": "1.2.0"
+      }
+    },
+    {
+      "id": "mqtt-tel-1797009945131-env-hub2",
+      "timestamp": "2026-12-11T17:25:45.131Z",
+      "direction": "device_to_broker",
+      "topic": "sentinelx/env-hub2/telemetry",
+      "payload": {
+        "device_id": "env-hub2",
+        "fw": "2.1.0",
+        "temp": 24.6,
+        "default_login": false
+      }
+    },
+    {
+      "id": "mqtt-tel-1797009945126-cam1",
+      "timestamp": "2026-12-11T17:25:45.124Z",
+      "direction": "device_to_broker",
+      "topic": "sentinelx/cam1/telemetry",
+      "payload": {
+        "device_id": "cam1",
+        "fw": "1.0.2",
+        "temp": 31.2,
+        "default_login": true
+      }
+    }
+  ],
+  "advice_by_device": {}
+}

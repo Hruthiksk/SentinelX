@@ -1,0 +1,6 @@
+{
+  "name": "SentinelX",
+  "description": "AI-assisted IoT security platform to discover local devices, match firmware to CVEs with evidence, explain risks, safely apply approved fixes, and verify score improvement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
